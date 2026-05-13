@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KZ·KRG Adventure Run!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Snow Canvas ── -->
+<div id="snow"></div>
+
+<!-- ── Floating Decorations ── -->
+<div class="fd" style="top:4%;left:2%;animation-delay:0s">🏔️</div>
+<div class="fd" style="top:80%;left:4%;animation-delay:1.5s">🦅</div>
+<div class="fd" style="top:10%;right:3%;animation-delay:.5s">🐎</div>
+<div class="fd" style="bottom:8%;right:5%;animation-delay:2s">⛺</div>
+<div class="fd" style="top:50%;left:.5%;animation-delay:3s">❄️</div>
+<div class="fd" style="top:65%;right:2%;animation-delay:1s">🐃</div>
+
+<!-- ════════════════════════════════════════════
+     SCREEN 1 — CHARACTER SELECT
+════════════════════════════════════════════ -->
+<div class="scr on" id="s-char">
+
+  <div class="banner">
+    <div class="banner-flags">🇰🇿 🏔️ 🇰🇬</div>
+    <div class="banner-title">KZ · KRG ADVENTURE RUN</div>
+    <div class="banner-sub">★ Kazakhstan · Kyrgyzstan ★</div>
+    <div class="banner-dates">22 July – 3 August 2026</div>
+  </div>
+  <div class="strip"></div>
+
+  <div class="pick-lbl">— เลือกตัวละครของคุณ —</div>
+
+  <div class="grid">
+
+    <!-- ── PETE ── -->
+    <div class="card" data-char="pete" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="0" width="6" height="1" fill="#3D2B1A"/>
+        <rect x="4" y="1" width="8" height="1" fill="#2A1A08"/>
+        <rect x="5" y="1" width="6" height="5" fill="#F4C09A"/>
+        <rect x="5" y="3" width="3" height="1" fill="#2244BB"/>
+        <rect x="9" y="3" width="3" height="1" fill="#2244BB"/>
+        <rect x="8" y="3" width="1" height="1" fill="#888"/>
+        <rect x="7" y="5" width="2" height="1" fill="#C06050"/>
+        <rect x="4" y="6" width="8" height="6" fill="#1E6FA8"/>
+        <rect x="6" y="7" width="4" height="4" fill="#3A90C8"/>
+        <rect x="12" y="6" width="3" height="5" fill="#B03020"/>
+        <rect x="12" y="7" width="2" height="3" fill="#D04030"/>
+        <rect x="4" y="12" width="3" height="4" fill="#1A2A3A"/>
+        <rect x="9" y="12" width="3" height="4" fill="#1A2A3A"/>
+        <rect x="3" y="14" width="4" height="2" fill="#0D1B2A"/>
+        <rect x="9" y="14" width="4" height="2" fill="#0D1B2A"/>
+        <rect x="1" y="7" width="3" height="2" fill="#F4C09A"/>
+        <rect x="13" y="7" width="2" height="2" fill="#F4C09A"/>
+      </svg>
+      <div class="cname">PETE</div>
+      <div class="cdesc">แบ็คแพ็คเกอร์ใส่แว่น<br>สายลุยไม่กลัวหนาว 🎒</div>
+    </div>
+
+    <!-- ── KORN ── -->
+    <div class="card" data-char="korn" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="0" width="10" height="1" fill="#8B6914"/>
+        <rect x="4" y="1" width="8" height="2" fill="#6B4F0A"/>
+        <rect x="3" y="1" width="1" height="2" fill="#6B4F0A"/>
+        <rect x="12" y="1" width="1" height="2" fill="#6B4F0A"/>
+        <rect x="5" y="2" width="6" height="5" fill="#F4C09A"/>
+        <rect x="4" y="2" width="2" height="3" fill="#5A3808"/>
+        <rect x="10" y="2" width="2" height="3" fill="#5A3808"/>
+        <rect x="5" y="3" width="3" height="1" fill="#222"/>
+        <rect x="9" y="3" width="3" height="1" fill="#222"/>
+        <rect x="8" y="3" width="1" height="1" fill="#666"/>
+        <rect x="7" y="6" width="2" height="1" fill="#C06050"/>
+        <rect x="4" y="7" width="8" height="5" fill="#C8A450"/>
+        <rect x="7" y="8" width="2" height="3" fill="#A88030"/>
+        <rect x="5" y="9" width="2" height="2" fill="#333"/>
+        <rect x="9" y="9" width="2" height="2" fill="#333"/>
+        <rect x="6" y="8" width="4" height="1" fill="#555"/>
+        <rect x="4" y="12" width="3" height="4" fill="#9B7A2E"/>
+        <rect x="9" y="12" width="3" height="4" fill="#9B7A2E"/>
+        <rect x="3" y="14" width="4" height="2" fill="#4A3000"/>
+        <rect x="9" y="14" width="4" height="2" fill="#4A3000"/>
+        <rect x="1" y="8" width="3" height="2" fill="#F4C09A"/>
+        <rect x="12" y="8" width="3" height="2" fill="#F4C09A"/>
+      </svg>
+      <div class="cname">KORN</div>
+      <div class="cdesc">นักดูสัตว์+กล้องส่องทาง<br>ผู้เชี่ยวชาญธรรมชาติ 🔭</div>
+    </div>
+
+    <!-- ── FAI ── -->
+    <div class="card" data-char="fai" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="0" width="1" height="2" fill="#FFD700"/>
+        <rect x="8" y="0" width="2" height="1" fill="#FFD700"/>
+        <rect x="11" y="0" width="1" height="2" fill="#FFD700"/>
+        <rect x="5" y="1" width="7" height="1" fill="#FFD700"/>
+        <rect x="4" y="2" width="8" height="1" fill="#3D2B1A"/>
+        <rect x="3" y="3" width="2" height="6" fill="#3D2B1A"/>
+        <rect x="11" y="3" width="2" height="6" fill="#3D2B1A"/>
+        <rect x="5" y="2" width="6" height="5" fill="#F4C09A"/>
+        <rect x="6" y="4" width="1" height="1" fill="#CC3388"/>
+        <rect x="9" y="4" width="1" height="1" fill="#CC3388"/>
+        <rect x="7" y="6" width="2" height="1" fill="#FF3388"/>
+        <rect x="4" y="7" width="8" height="4" fill="#FF69B4"/>
+        <rect x="3" y="8" width="2" height="3" fill="#FFB0D8"/>
+        <rect x="11" y="8" width="2" height="3" fill="#FFB0D8"/>
+        <rect x="3" y="11" width="10" height="4" fill="#FFB0D8"/>
+        <rect x="4" y="14" width="3" height="2" fill="#8B4513"/>
+        <rect x="9" y="14" width="3" height="2" fill="#8B4513"/>
+        <rect x="1" y="8" width="2" height="2" fill="#F4C09A"/>
+        <rect x="13" y="8" width="2" height="2" fill="#F4C09A"/>
+      </svg>
+      <div class="cname">FAI</div>
+      <div class="cdesc">เจ้าหญิงชุดชมพูหนาว<br>Queen of the Steppe 👑</div>
+    </div>
+
+    <!-- ── MAX & STEVE ── -->
+    <div class="card" data-char="maxsteve" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="3" width="6" height="5" fill="#F4C09A"/>
+        <rect x="0" y="2" width="6" height="2" fill="#6B3810"/>
+        <rect x="1" y="4" width="1" height="1" fill="#333"/>
+        <rect x="3" y="4" width="1" height="1" fill="#333"/>
+        <rect x="1" y="6" width="3" height="1" fill="#A04030"/>
+        <rect x="0" y="8" width="7" height="5" fill="#27AE60"/>
+        <rect x="0" y="9" width="7" height="2" fill="#2ECC71"/>
+        <rect x="0" y="13" width="3" height="3" fill="#1A3020"/>
+        <rect x="4" y="13" width="3" height="3" fill="#1A3020"/>
+        <rect x="10" y="5" width="5" height="4" fill="#F4C09A"/>
+        <rect x="10" y="4" width="5" height="2" fill="#C0392B"/>
+        <rect x="11" y="6" width="1" height="1" fill="#333"/>
+        <rect x="13" y="6" width="1" height="1" fill="#333"/>
+        <rect x="11" y="8" width="2" height="1" fill="#A04030"/>
+        <rect x="10" y="9" width="6" height="4" fill="#E74C3C"/>
+        <rect x="11" y="10" width="4" height="2" fill="#FF6B6B"/>
+        <rect x="10" y="13" width="2" height="3" fill="#222"/>
+        <rect x="14" y="13" width="2" height="3" fill="#222"/>
+        <rect x="7" y="8" width="1" height="1" fill="#FF0066"/>
+        <rect x="9" y="8" width="1" height="1" fill="#FF0066"/>
+        <rect x="7" y="9" width="3" height="1" fill="#FF0066"/>
+        <rect x="8" y="10" width="1" height="1" fill="#FF0066"/>
+      </svg>
+      <div class="cname">MAX & STEVE</div>
+      <div class="cdesc">Steve อ้วนแจ็คเก็ตเขียว<br>Max เล็กแจ็คเก็ตแดง 💑</div>
+    </div>
+
+    <!-- ── JET & CY ── -->
+    <div class="card" data-char="jetcy" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="10" width="15" height="5" fill="#2980B9"/>
+        <rect x="0" y="11" width="15" height="2" fill="#3498DB"/>
+        <rect x="1" y="8" width="4" height="4" fill="#F4C09A"/>
+        <rect x="1" y="7" width="4" height="2" fill="#3D2B1A"/>
+        <rect x="2" y="9" width="1" height="1" fill="#333"/>
+        <rect x="3" y="9" width="1" height="1" fill="#333"/>
+        <rect x="5" y="6" width="3" height="1" fill="#AABBCC"/>
+        <rect x="7" y="5" width="2" height="1" fill="#CCDDE8"/>
+        <rect x="8" y="4" width="2" height="1" fill="#DDEEFF"/>
+        <rect x="8" y="4" width="4" height="4" fill="#F4C09A"/>
+        <rect x="8" y="3" width="4" height="2" fill="#1A1A2A"/>
+        <rect x="9" y="5" width="1" height="1" fill="#333"/>
+        <rect x="11" y="5" width="1" height="1" fill="#333"/>
+        <rect x="9" y="7" width="2" height="1" fill="#A04030"/>
+        <rect x="7" y="8" width="6" height="3" fill="#C0392B"/>
+        <rect x="8" y="8" width="4" height="2" fill="#E74C3C"/>
+        <rect x="8" y="10" width="2" height="1" fill="#1A2A3A"/>
+        <rect x="11" y="10" width="2" height="1" fill="#1A2A3A"/>
+        <rect x="5" y="8" width="2" height="1" fill="#F4C09A"/>
+        <rect x="13" y="8" width="2" height="1" fill="#F4C09A"/>
+      </svg>
+      <div class="cname">JET & CY</div>
+      <div class="cdesc">CY นอนในถุงนอน<br>Jet ยืนเล่นอยู่ด้านบน 😄</div>
+    </div>
+
+    <!-- ── POR & BALL (Marmot) ── -->
+    <div class="card" data-char="porball" onclick="pickChar(this)">
+      <svg class="spr" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="0" width="2" height="2" fill="#A07840"/>
+        <rect x="10" y="0" width="2" height="2" fill="#A07840"/>
+        <rect x="4" y="0" width="1" height="1" fill="#F4A898"/>
+        <rect x="11" y="0" width="1" height="1" fill="#F4A898"/>
+        <rect x="3" y="2" width="10" height="7" fill="#C89848"/>
+        <rect x="5" y="3" width="2" height="2" fill="#1A1A1A"/>
+        <rect x="9" y="3" width="2" height="2" fill="#1A1A1A"/>
+        <rect x="5" y="3" width="1" height="1" fill="#88DDFF"/>
+        <rect x="9" y="3" width="1" height="1" fill="#88DDFF"/>
+        <rect x="3" y="4" width="2" height="2" fill="#E8B0A0"/>
+        <rect x="11" y="4" width="2" height="2" fill="#E8B0A0"/>
+        <rect x="7" y="4" width="2" height="1" fill="#7B3E10"/>
+        <rect x="6" y="6" width="1" height="1" fill="#7B3E10"/>
+        <rect x="8" y="5" width="2" height="1" fill="#7B3E10"/>
+        <rect x="11" y="6" width="1" height="1" fill="#7B3E10"/>
+        <rect x="6" y="5" width="2" height="1" fill="#7B3E10"/>
+        <rect x="9" y="6" width="2" height="1" fill="#7B3E10"/>
+        <rect x="2" y="9" width="12" height="6" fill="#C89848"/>
+        <rect x="5" y="10" width="6" height="4" fill="#E8D090"/>
+        <rect x="0" y="10" width="3" height="2" fill="#C89848"/>
+        <rect x="13" y="10" width="3" height="2" fill="#C89848"/>
+        <rect x="2" y="14" width="4" height="2" fill="#A07030"/>
+        <rect x="10" y="14" width="4" height="2" fill="#A07030"/>
+      </svg>
+      <div class="cname">POR & BALL</div>
+      <div class="cdesc">Marmot 8-bit สุดน่ารัก<br>สัตว์แห่งทุ่งหญ้าสเตปป์ 🐾</div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <div class="tabs">
+    <button class="tab" onclick="startGame()">▶ เริ่มผจญภัย!</button>
+    <button class="tab" onclick="showModal(1)">⛰ Day 1</button>
+    <button class="tab" onclick="showModal(2)">🏔 Day 2</button>
+    <button class="tab" onclick="showModal(4)">🏕 Day 4</button>
+    <button class="tab" onclick="showModal(6)">🦅 Day 6</button>
+    <button class="tab" onclick="showModal(9)">🌆 Day 9</button>
+    <button class="tab" onclick="showWin()">🏆 WIN</button>
+  </div>
+  <div class="strip" style="margin-top:12px"></div>
+
+</div><!-- /s-char -->
+
+<!-- ════════════════════════════════════════════
+     SCREEN 2 — GAME
+════════════════════════════════════════════ -->
+<div class="scr" id="s-game">
+
+  <div class="hud">
+    <div class="hi">DAY <span id="hDay">1</span>/9</div>
+    <div class="hloc" id="hLoc">📍 Charyn Canyon · Kazakhstan</div>
+    <div class="hi">SCORE <span id="hSco">0000</span></div>
+    <div class="hearts">❤️❤️❤️</div>
+  </div>
+
+  <div class="cwrap">
+    <canvas id="gc" width="900" height="230"></canvas>
+    <div class="gover" id="gover">
+      <div class="gotxt">GAME OVER</div>
+      <button class="btn" style="margin-top:0;font-size:8px" onclick="restartGame()">↩ RETRY</button>
+    </div>
+  </div>
+
+  <div class="pbar">
+    <div class="pfill" id="pf" style="width:2%"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" onclick="showModal(curDay)">🗺 Day Modal</button>
+    <button class="tab" onclick="skipDay()">⏭ Next Day</button>
+    <button class="tab" onclick="showScr('s-char')">◀ Back</button>
+  </div>
+
+</div><!-- /s-game -->
+
+<!-- ════════════════════════════════════════════
+     SCREEN 3 — WIN
+════════════════════════════════════════════ -->
+<div class="scr" id="s-win">
+  <div class="win">
+    <div class="strip" style="margin-bottom:16px"></div>
+    <div class="wico">🏆</div>
+    <div class="wttl">🎉 MISSION COMPLETE! 🎉</div>
+    <div class="wsub">ครบ 9 วัน Kazakhstan · Kyrgyzstan!</div>
+    <div class="rbox">
+      ✦ รางวัลสูงสุด ✦
+      <span class="big">🙏 คุณจะได้ไปหาพระเจ้า 🙏</span>
+      ✈ XJ865 ALA → DMK<br>
+      ถึงบ้านปลอดภัยจ้า!
+    </div>
+    <div class="wdesc">
+      9 วัน · 2 ประเทศ · หนาวสุดขีด · วิวตาแตก 🏔️❄️🦅<br>
+      ขอบคุณทุกคนที่ร่วมทริปสุดมันส์นี้!
+    </div>
+    <button class="btn" onclick="showScr('s-char')">🔄 เล่นอีกครั้ง</button>
+    <div class="strip" style="margin-top:14px"></div>
+  </div>
+</div><!-- /s-win -->
+
+<!-- ════════════════════════════════════════════
+     MODAL — Day Complete
+════════════════════════════════════════════ -->
+<div class="ov" id="ov" onclick="closeOv(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+
+    <div class="mhead">
+      <div class="mbadge" id="mbadge">DAY 1 COMPLETE!</div>
+      <div class="mttl"  id="mttl">⛰️ Charyn Canyon</div>
+      <div class="msub"  id="msub">Kazakhstan · 25 July 2026</div>
+    </div>
+
+    <div class="mbody">
+      <canvas id="mc" width="530" height="110"></canvas>
+      <div class="iti">
+        <div class="ititl">📋 แผนการเดินทางวันนี้</div>
+        <div id="miti"></div>
+      </div>
+      <div class="obstl">⚠️ สิ่งกีดขวางที่พบ</div>
+      <div class="chips" id="mchips"></div>
+    </div>
+
+    <div class="mfoot">
+      <div class="stag" id="mstag">+500 POINTS</div><br>
+      <button class="cbtn" onclick="continueGame()">
+        <span id="mbtn">ลุยต่อวันที่ 2</span>
+        <span class="arr">→</span>
+      </button>
+    </div>
+
+  </div>
+</div><!-- /modal -->
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
